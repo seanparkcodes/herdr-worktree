@@ -1,0 +1,21 @@
+id = "agent.hwt"
+name = "hwt"
+version = "1.0.0"
+min_herdr_version = "0.9.5"
+description = "Git worktree lifecycle management"
+platforms = ["macos", "linux"]
+
+[[build]]
+command = ["sh", "scripts/install.sh"]
+
+[[events]]
+on = "worktree.created"
+command = ["bin/hwt", "_hook"]
+
+[[events]]
+on = "worktree.opened"
+command = ["bin/hwt", "_hook"]
+
+[[events]]
+on = "worktree.removed"
+command = ["bin/hwt", "_hook"]
